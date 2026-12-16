@@ -1,0 +1,706 @@
+/* =========================
+   BASIC RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --primary: #7048e8;
+    --secondary: #5632c9;
+    --bg: #f5f5fc;
+    --card: #ffffff;
+    --text: #222;
+    --border: #e5e5e5;
+    --shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+body.dark {
+    --bg: #151521;
+    --card: #222234;
+    --text: #ffffff;
+    --border: #39394c;
+    --shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+    text-align: center;
+    padding: 20px;
+}
+
+.logo span {
+    color: #ff4fa3;
+}
+
+/* =========================
+   AUTH SCREEN
+========================= */
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #7048e8, #ff4fa3);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.auth-container h1 {
+    margin: 10px 0;
+    color: #333;
+}
+
+.auth-container > p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.auth-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.auth-container form input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+}
+
+.auth-container form input:focus {
+    border-color: var(--primary);
+}
+
+.auth-container form button {
+    width: 100%;
+    padding: 13px;
+    background: var(--primary);
+    color: white;
+    border-radius: 9px;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.auth-container form p {
+    color: #555;
+    margin-top: 12px;
+}
+
+.auth-container a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =========================
+   APP CONTAINER
+========================= */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.my-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.user-info h3 {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.user-info p {
+    font-size: 12px;
+    color: gray;
+    margin: 4px 0;
+}
+
+.online-text {
+    color: #16b76a;
+    font-size: 11px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.navigation button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.navigation button:hover,
+.navigation button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* =========================
+   SHARE SECTION
+========================= */
+
+.share-section {
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(112,72,232,0.10);
+    border-radius: 15px;
+}
+
+.share-section h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.share-section p {
+    font-size: 12px;
+    color: gray;
+    margin-bottom: 10px;
+}
+
+.share-section button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+}
+
+.share-section button:hover {
+    background: var(--secondary);
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+.logout-btn {
+    margin-top: auto;
+    padding: 13px;
+    border-radius: 10px;
+    background: #ffe8e8;
+    color: #e33d3d;
+    font-size: 14px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.top-header h2 {
+    font-size: 21px;
+    color: var(--text);
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.header-actions button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    min-height: 400px;
+}
+
+.page h2 {
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+.page h3 {
+    margin: 20px 0 12px;
+    color: var(--text);
+}
+
+.page p {
+    color: var(--text);
+}
+
+/* =========================
+   CHAT LAYOUT
+========================= */
+
+.chat-layout {
+    display: flex;
+    height: 500px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.chat-list {
+    width: 280px;
+    min-width: 220px;
+    border-right: 1px solid var(--border);
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.chat-list input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.chat-window {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.chat-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-user h3 {
+    margin: 0 0 5px;
+    color: var(--text);
+}
+
+.chat-user p {
+    font-size: 12px;
+    color: gray;
+}
+
+.messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: var(--primary);
+    color: white;
+}
+
+.message small {
+    display: block;
+    font-size: 10px;
+    margin-top: 5px;
+    opacity: 0.7;
+}
+
+.message-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.message-form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.message-form button {
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.search-box button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+}
+
+/* =========================
+   FRIEND CARDS
+========================= */
+
+.friend-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.friend-card button {
+    padding: 9px 13px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-container {
+    max-width: 500px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.profile-avatar img,
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-container label {
+    color: var(--text);
+}
+
+.profile-container input,
+.profile-container textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.profile-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.profile-container button {
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+}
+
+/* =========================
+   SETTINGS
+========================= */
+
+.setting-item {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 15px 0;
+    color: var(--text);
+}
+
+.setting-item button {
+    padding: 10px 15px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.setting-item label {
+    display: block;
+    margin-top: 10px;
+}
+
+/* =========================
+   ADMIN DASHBOARD
+========================= */
+
+.admin-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.admin-card {
+    padding: 20px;
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.admin-card h3 {
+    color: white;
+    font-size: 14px;
+}
+
+.admin-card p {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* =========================
+   EMPTY MESSAGE
+========================= */
+
+.empty-message {
+    color: gray;
+    text-align: center;
+    padding: 20px;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #222;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    display: none;
+    z-index: 1000;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 1000px) {
+
+    .sidebar {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    .admin-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 700px) {
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .chat-layout {
+        flex-direction: column;
+        height: 650px;
+    }
+
+    .chat-list {
+        width: 100%;
+        height: 150px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .admin-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .top-header h2 {
+        font-size: 16px;
+    }
+
+}

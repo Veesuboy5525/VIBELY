@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VIBELY - Your Chat World</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ICONS -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- WELCOME / AUTH SECTION -->
+    <!-- ========================= -->
+
+    <section id="authScreen" class="auth-screen">
+
+        <div class="auth-container">
+
+            <div class="logo">
+                VIBELY<span>.</span>
+            </div>
+
+            <h1>Hello Friend!</h1>
+
+            <p>Welcome to your own chat world.</p>
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <h2>Login</h2>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">
+                    Login
+                </button>
+
+                <p>
+                    Don't have an account?
+                    <a href="#" onclick="showRegister()">Register</a>
+                </p>
+
+            </form>
+
+
+            <!-- REGISTER FORM -->
+
+            <form id="registerForm" style="display:none;">
+
+                <h2>Create Account</h2>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="registerUsername"
+                    placeholder="Create username"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create password"
+                    required
+                >
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+                <p>
+                    Already have an account?
+                    <a href="#" onclick="showLogin()">Login</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- MAIN APPLICATION -->
+    <!-- ========================= -->
+
+    <section id="appScreen" style="display:none;">
+
+        <div class="app-container">
+
+
+            <!-- ========================= -->
+            <!-- SIDEBAR -->
+            <!-- ========================= -->
+
+            <aside class="sidebar">
+
+                <div class="logo">
+                    VIBELY<span>.</span>
+                </div>
+
+
+                <!-- USER PROFILE -->
+
+                <div class="my-profile">
+
+                    <div class="avatar" id="myAvatar">
+                        V
+                    </div>
+
+                    <div class="user-info">
+
+                        <h3 id="myName">User Name</h3>
+
+                        <p id="myUsername">@username</p>
+
+                        <span class="online-text">
+                            ● Online
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NAVIGATION -->
+
+                <nav class="navigation">
+
+                    <button onclick="showPage('chats')">
+                        <i class="fa-solid fa-message"></i>
+                        Chats
+                    </button>
+
+                    <button onclick="showPage('friends')">
+                        <i class="fa-solid fa-user-group"></i>
+                        Friends
+                    </button>
+
+                    <button onclick="showPage('requests')">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Requests
+                    </button>
+
+                    <button onclick="showPage('profile')">
+                        <i class="fa-solid fa-user"></i>
+                        My Profile
+                    </button>
+
+                    <button onclick="showPage('settings')">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </button>
+
+                    <button onclick="showPage('admin')">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Admin
+                    </button>
+
+                </nav>
+
+
+                <!-- ========================= -->
+                <!-- SHARE APP INVITATION -->
+                <!-- ========================= -->
+
+                <div class="share-section">
+
+                    <h3>Invite Friends 🚀</h3>
+
+                    <p>
+                        Invite your friends to join VIBELY.
+                    </p>
+
+                    <button onclick="shareApp()">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        Share Invitation
+                    </button>
+
+                    <button onclick="shareOnWhatsApp()">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        WhatsApp
+                    </button>
+
+                    <button onclick="copyAppLink()">
+                        <i class="fa-solid fa-link"></i>
+                        Copy App Link
+                    </button>
+
+                </div>
+
+
+                <!-- LOGOUT -->
+
+                <button class="logout-btn" onclick="logout()">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Logout
+
+                </button>
+
+            </aside>
+
+
+            <!-- ========================= -->
+            <!-- MAIN CONTENT -->
+            <!-- ========================= -->
+
+            <main class="main-content">
+
+
+                <!-- TOP HEADER -->
+
+                <header class="top-header">
+
+                    <h2>Welcome to VIBELY</h2>
+
+                    <div class="header-actions">
+
+                        <button onclick="toggleTheme()">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+
+                        <button onclick="showPage('profile')">
+                            <i class="fa-solid fa-user"></i>
+                        </button>
+
+                    </div>
+
+                </header>
+
+
+                <!-- ========================= -->
+                <!-- CHATS PAGE -->
+                <!-- ========================= -->
+
+                <section id="chatsPage" class="page">
+
+                    <h2>My Chats</h2>
+
+                    <div class="chat-layout">
+
+                        <!-- CHAT LIST -->
+
+                        <div class="chat-list">
+
+                            <input
+                                type="search"
+                                id="chatSearch"
+                                placeholder="Search chats..."
+                            >
+
+                            <div id="chatListContainer">
+
+                                <p class="empty-message">
+                                    No chats available.
+                                    Add friends to start chatting.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CHAT WINDOW -->
+
+                        <div class="chat-window">
+
+                            <div class="chat-header">
+
+                                <div class="chat-user">
+
+                                    <div class="avatar">
+                                        U
+                                    </div>
+
+                                    <div>
+
+                                        <h3 id="chatUserName">
+                                            Select a friend
+                                        </h3>
+
+                                        <p id="chatUserStatus">
+                                            Start a conversation
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- MESSAGES -->
+
+                            <div id="messages" class="messages">
+
+                                <p class="empty-message">
+                                    Select a friend to start chatting.
+                                </p>
+
+                            </div>
+
+
+                            <!-- MESSAGE INPUT -->
+
+                            <form id="messageForm" class="message-form">
+
+                                <input
+                                    type="text"
+                                    id="messageInput"
+                                    placeholder="Write a message..."
+                                >
+
+                                <input
+                                    type="file"
+                                    id="mediaInput"
+                                    accept="image/*,video/*"
+                                    hidden
+                                >
+
+                                <button
+                                    type="button"
+                                    onclick="document.getElementById('mediaInput').click()"
+                                >
+                                    <i class="fa-solid fa-paperclip"></i>
+                                </button>
+
+                                <button type="submit">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- FRIENDS PAGE -->
+                <!-- ========================= -->
+
+                <section id="friendsPage" class="page" style="display:none;">
+
+                    <h2>Find Friends</h2>
+
+                    <p>
+                        Search friends using username or unique ID.
+                    </p>
+
+                    <div class="search-box">
+
+                        <input
+                            type="search"
+                            id="friendSearch"
+                            placeholder="Search username or user ID..."
+                        >
+
+                        <button onclick="searchFriends()">
+                            Search
+                        </button>
+
+                    </div>
+
+                    <div id="friendSearchResults"></div>
+
+                    <h3>My Friends</h3>
+
+                    <div id="friendsList">
+
+                        <p>No friends added yet.</p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- FRIEND REQUESTS PAGE -->
+                <!-- ========================= -->
+
+                <section id="requestsPage" class="page" style="display:none;">
+
+                    <h2>Friend Requests</h2>
+
+                    <div id="receivedRequests">
+
+                        <p>No new requests.</p>
+
+                    </div>
+
+
+                    <h3>Sent Requests</h3>
+
+                    <div id="sentRequests">
+
+                        <p>No sent requests.</p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- PROFILE PAGE -->
+                <!-- ========================= -->
+
+                <section id="profilePage" class="page" style="display:none;">
+
+                    <h2>My Profile</h2>
+
+                    <div class="profile-container">
+
+                        <div class="profile-avatar" id="profileAvatar">
+                            V
+                        </div>
+
+                        <form id="profileForm">
+
+                            <label>Full Name</label>
+
+                            <input
+                                type="text"
+                                id="profileName"
+                                placeholder="Your name"
+                            >
+
+                            <label>Username</label>
+
+                            <input
+                                type="text"
+                                id="profileUsername"
+                                placeholder="Your username"
+                            >
+
+                            <label>Bio</label>
+
+                            <textarea
+                                id="profileBio"
+                                placeholder="Write something about yourself..."
+                            ></textarea>
+
+                            <label>Profile Picture</label>
+
+                            <input
+                                type="file"
+                                id="profileImage"
+                                accept="image/*"
+                            >
+
+                            <button type="submit">
+                                Save Profile
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- SETTINGS PAGE -->
+                <!-- ========================= -->
+
+                <section id="settingsPage" class="page" style="display:none;">
+
+                    <h2>Settings</h2>
+
+                    <div class="settings-container">
+
+                        <div class="setting-item">
+
+                            <h3>Appearance</h3>
+
+                            <button onclick="toggleTheme()">
+                                Change Theme
+                            </button>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <h3>Account Privacy</h3>
+
+                            <label>
+                                <input type="checkbox" id="showOnlineStatus">
+                                Show Online Status
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <h3>Notifications</h3>
+
+                            <label>
+                                <input type="checkbox" id="notifications">
+                                Enable Notifications
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <h3>Blocked Users</h3>
+
+                            <div id="blockedUsers">
+
+                                <p>No blocked users.</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- ADMIN DASHBOARD -->
+                <!-- ========================= -->
+
+                <section id="adminPage" class="page" style="display:none;">
+
+                    <h2>Admin Dashboard</h2>
+
+                    <div class="admin-cards">
+
+                        <div class="admin-card">
+
+                            <h3>Total Users</h3>
+
+                            <p id="totalUsers">0</p>
+
+                        </div>
+
+
+                        <div class="admin-card">
+
+                            <h3>Online Users</h3>
+
+                            <p id="onlineUsers">0</p>
+
+                        </div>
+
+
+                        <div class="admin-card">
+
+                            <h3>Offline Users</h3>
+
+                            <p id="offlineUsers">0</p>
+
+                        </div>
+
+
+                        <div class="admin-card">
+
+                            <h3>Blocked Users</h3>
+
+                            <p id="totalBlocked">0</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <h3>Registered Users</h3>
+
+                    <div id="adminUsers">
+
+                        <p>No registered users.</p>
+
+                    </div>
+
+                </section>
+
+
+            </main>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- TOAST MESSAGE -->
+    <!-- ========================= -->
+
+    <div id="toast"></div>
+
+
+    <!-- JAVASCRIPT FILE -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
